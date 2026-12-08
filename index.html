@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História de Amor 📖❤️</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: 'Georgia', serif;
+            color: #4a1525;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .book {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            border: 2px solid #f8bbd0;
+            text-align: center;
+            position: relative;
+        }
+        h1 {
+            font-size: 24px;
+            color: #c2185b;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            background-color: #c2185b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: cap;
+            font-family: inherit;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #880e4f;
+        }
+        button:disabled {
+            background-color: #f8bbd0;
+            cursor: not-allowed;
+        }
+        .page-number {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book">
+        <h1 id="book-title">Nosso Livro</h1>
+        <p id="book-content">Carregando história...</p>
+        
+        <div class="buttons">
+            <button id="prev-btn" onclick="mudarPagina(-1)" disabled>Anterior</button>
+            <span class="page-number" id="page-indicator">Página 1 de 4</span>
+            <button id="next-btn" onclick="mudarPagina(1)">Próxima</button>
+        </div>
+    </div>
+
+    <script>
+        const paginas = [
+            {
+                titulo: "O Início de Tudo 💫",
+                texto: "Tudo começou naquele dia em que nossos caminhos se cruzaram. Eu nunca imaginei que você se tornaria a pessoa mais importante da minha vida tão rápido."
+            },
+            {
+                titulo: "Nossos Momentos ✨",
+                texto: "Cada risada, cada conversa até tarde, cada abraço apertado... Cada detalhe ao seu lado se transformou na minha memória favorita do dia a dia."
+            },
+            {
+                titulo: "O que eu sinto por você 💖",
+                texto: "Você traz paz para os meus dias e borboletas no estômago ao mesmo tempo. Sou muito grato por ter você comigo, dividindo os sonhos e a vida."
+            },
+            {
+                titulo: "Para Sempre Nós 🌹",
+                texto: "Isso é só o começo da nossa história. Prometo continuar te fazendo sorrir todos os dias. Eu te amo muito!"
+            }
+        ];
+
+        let paginaAtual = 0;
+
+        function atualizarLivro() {
+            document.getElementById("book-title").innerText = paginas[paginaAtual].titulo;
+            document.getElementById("book-content").innerText = paginas[paginaAtual].texto;
+            document.getElementById("page-indicator").innerText = `Página ${paginaAtual + 1} de ${paginas.length}`;
+            
+            document.getElementById("prev-btn").disabled = paginaAtual === 0;
+            document.getElementById("next-btn").disabled = paginaAtual === paginas.length - 1;
+        }
+
+        function mudarPagina(direcao) {
+            paginaAtual += direcao;
+            if (paginaAtual < 0) paginaAtual = 0;
+            if (paginaAtual >= paginas.length) paginaAtual = paginas.length - 1;
+            atualizarLivro();
+        }
+
+        atualizarLivro();
+    </script>
+
+</body>
+</html>
 
